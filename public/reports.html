@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Responses Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f7f2;
+        --surface: #ffffff;
+        --text: #17212b;
+        --muted: #5d6a79;
+        --primary: #0f766e;
+        --border: rgba(23, 33, 43, 0.12);
+        --shadow: 0 16px 40px rgba(16, 24, 40, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--text);
+        background: linear-gradient(160deg, #f4f7f2 0%, #e9f0ea 100%);
+      }
+
+      .page {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.4rem, 4vw, 2rem);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .button {
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(120deg, #0b4f6c 0%, #0f766e 100%);
+        color: #fff;
+        padding: 10px 14px;
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 14px;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+      }
+
+      .table-wrap {
+        overflow: auto;
+        max-height: 320px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.87rem;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+        padding: 8px;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        background: #ecfeff;
+        font-weight: 700;
+      }
+
+      .ok {
+        color: #166534;
+        font-weight: 700;
+      }
+
+      .bad {
+        color: #991b1b;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="header">
+        <div>
+          <h1>Live Responses Report</h1>
+          <p class="meta">Auto-refreshes every 10 seconds. You can keep this page open in any browser.</p>
+          <p class="meta" id="last-updated">Last updated: -</p>
+        </div>
+        <button class="button" id="refresh-btn" type="button">Refresh Now</button>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Generated Tests</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Serial</th>
+                  <th>Test ID</th>
+                  <th>Title</th>
+                  <th>Complexity</th>
+                  <th>Question Count</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+              <tbody id="tests-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Attempts</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Serial</th>
+                  <th>Attempt ID</th>
+                  <th>Test ID</th>
+                  <th>Title</th>
+                  <th>Score</th>
+                  <th>Percentage</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+              <tbody id="attempts-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Detailed Answers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Serial</th>
+                  <th>Attempt ID</th>
+                  <th>Question</th>
+                  <th>Selected</th>
+                  <th>Correct</th>
+                  <th>Status</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="answers-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="reports.js"></script>
+  </body>
+</html>
